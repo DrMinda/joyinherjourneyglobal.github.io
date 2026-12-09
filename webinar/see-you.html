@@ -26,7 +26,7 @@
 <script>
 (function(){try{
  var now=new Date(); var et=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));
- var d=new Date(et); var add=(4-d.getDay()+7)%7; if(add===0 && (d.getHours()>20 || (d.getHours()===20 && d.getMinutes()>=30))) add=7; d.setDate(d.getDate()+add);
+ var d=new Date(et); var add=(4-d.getDay()+7)%7; if(add===0 && (d.getHours()>20 || (d.getHours()===20 && d.getMinutes()>=30))) add=7; d.setDate(d.getDate()+add); var skip=['2026-12-24','2026-12-31']; var k=function(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}; while(skip.indexOf(k(d))>-1){d.setDate(d.getDate()+7);}
  var label=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
  document.querySelectorAll('.nextdate').forEach(function(el){el.textContent=label});
  var y=d.getFullYear(),m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);
