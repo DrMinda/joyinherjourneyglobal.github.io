@@ -11,13 +11,14 @@
 </head>
 <body>
 <div class="bar"></div>
+<div class="topbar"><img src="img/logo_rev.png" alt="Joy in Her Journey: Pivot with Power. Lead with Joy."></div>
 <section class="light">
   <div class="wrap box center">
     <p class="eyebrow">Your seat is saved</p>
     <h1>You’re in<span id="nm"></span>! 💜</h1>
-    <p style="margin-top:14px; color:var(--muted);">Join us <b>every Thursday at 7:00 PM ET</b>. Here’s your Zoom link. Save it, because it’s the same link every week.</p>
+    <p style="margin-top:14px; color:var(--muted);">Join us <b><span class="nextdate">Thursday</span> at 7:00 PM ET</b>. Here’s your Zoom link. Save it so it’s easy to find.</p>
     <div class="zoom"><a href="https://us06web.zoom.us/j/84736197763?pwd=gKpbHn0xiPowHmAP4B8ZjRSRfq1scV.1">https://us06web.zoom.us/j/84736197763?pwd=gKpbHn0xiPowHmAP4B8ZjRSRfq1scV.1</a></div>
-    <a class="btn purple" style="max-width:420px;" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=From+Overlooked+to+Sought+After+%7C+Live+with+Dr.+Minda&details=Zoom%3A+https%3A%2F%2Fus06web.zoom.us%2Fj%2F84736197763%3Fpwd%3DgKpbHn0xiPowHmAP4B8ZjRSRfq1scV.1&recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTH&dates=20261211T000000Z%2F20261211T013000Z" target="_blank" rel="noopener">Add to my Google Calendar</a>
+    <a class="btn purple" style="max-width:420px;" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=From+Overlooked+to+Sought+After+%7C+Live+with+Dr.+Minda&details=Zoom%3A+https%3A%2F%2Fus06web.zoom.us%2Fj%2F84736197763%3Fpwd%3DgKpbHn0xiPowHmAP4B8ZjRSRfq1scV.1&ctz=America%2FNew_York&dates=DATESTART%2FDATEEND" id="cal" target="_blank" rel="noopener">Add to my Google Calendar</a>
   </div>
 </section>
 
@@ -42,6 +43,16 @@
 <footer>© 2026 Joy in Her Journey, LLC. All rights reserved.</footer>
 <script>
 try{var n=localStorage.getItem('jihj_name');if(n){document.getElementById('nm').textContent=', '+n}}catch(e){}
+</script>
+<script>
+(function(){try{
+ var now=new Date(); var et=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));
+ var d=new Date(et); var add=(4-d.getDay()+7)%7; if(add===0 && (d.getHours()>20 || (d.getHours()===20 && d.getMinutes()>=30))) add=7; d.setDate(d.getDate()+add);
+ var label=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+ document.querySelectorAll('.nextdate').forEach(function(el){el.textContent=label});
+ var y=d.getFullYear(),m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);
+ var cal=document.getElementById('cal'); if(cal){cal.href=cal.href.replace('DATESTART',y+m+dd+'T190000').replace('DATEEND',y+m+dd+'T203000');}
+}catch(e){}})();
 </script>
 </body>
 </html>

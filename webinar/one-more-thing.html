@@ -11,6 +11,7 @@
 </head>
 <body>
 <div class="bar"></div>
+<div class="topbar"><img src="img/logo_rev.png" alt="Joy in Her Journey: Pivot with Power. Lead with Joy."></div>
 <section class="deep">
   <div class="wrap box">
     <p class="eyebrow center">Wait, one last thing</p>
@@ -29,5 +30,15 @@
   </div>
 </section>
 <footer>© 2026 Joy in Her Journey, LLC. All rights reserved.</footer>
+<script>
+(function(){try{
+ var now=new Date(); var et=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));
+ var d=new Date(et); var add=(4-d.getDay()+7)%7; if(add===0 && (d.getHours()>20 || (d.getHours()===20 && d.getMinutes()>=30))) add=7; d.setDate(d.getDate()+add);
+ var label=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+ document.querySelectorAll('.nextdate').forEach(function(el){el.textContent=label});
+ var y=d.getFullYear(),m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);
+ var cal=document.getElementById('cal'); if(cal){cal.href=cal.href.replace('DATESTART',y+m+dd+'T190000').replace('DATEEND',y+m+dd+'T203000');}
+}catch(e){}})();
+</script>
 </body>
 </html>

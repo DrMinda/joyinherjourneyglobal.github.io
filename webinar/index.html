@@ -11,13 +11,14 @@
 </head>
 <body>
 <div class="bar"></div>
+<div class="topbar"><img src="img/logo_rev.png" alt="Joy in Her Journey: Pivot with Power. Lead with Joy."></div>
 <header class="hero">
   <div class="wrap">
     <div>
       <p class="eyebrow">Free Live Training</p>
       <h1>From Overlooked to <span class="em">Sought After</span></h1>
       <p class="lead">3 shifts high-achieving women make to get promoted, paid what they’re worth, or build something of their own, without starting over.</p>
-      <p class="when">Every Thursday · 7:00 PM ET · Live on Zoom</p>
+      <p class="when"><span class="nextdate">Thursday</span> · 7:00 PM ET · Live on Zoom</p>
       <form action="https://formsubmit.co/drminda@joyinherjourneyglobal.com" method="POST" id="reg">
         <input type="hidden" name="_subject" value="New webinar registration: From Overlooked to Sought After">
         <input type="hidden" name="_next" value="https://drminda.github.io/joyinherjourneyglobal.github.io/webinar/youre-in.html">
@@ -71,6 +72,16 @@
 </footer>
 <script>
 try{document.getElementById('reg').addEventListener('submit',function(){try{localStorage.setItem('jihj_name',document.getElementById('name').value.trim())}catch(e){}})}catch(e){}
+</script>
+<script>
+(function(){try{
+ var now=new Date(); var et=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));
+ var d=new Date(et); var add=(4-d.getDay()+7)%7; if(add===0 && (d.getHours()>20 || (d.getHours()===20 && d.getMinutes()>=30))) add=7; d.setDate(d.getDate()+add);
+ var label=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+ document.querySelectorAll('.nextdate').forEach(function(el){el.textContent=label});
+ var y=d.getFullYear(),m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);
+ var cal=document.getElementById('cal'); if(cal){cal.href=cal.href.replace('DATESTART',y+m+dd+'T190000').replace('DATEEND',y+m+dd+'T203000');}
+}catch(e){}})();
 </script>
 </body>
 </html>

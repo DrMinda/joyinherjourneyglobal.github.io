@@ -51,3 +51,5 @@ footer{background:var(--deep);color:#CFC2E3;font-size:13px;padding:28px 0;text-a
 .deep .offer p{color:var(--ink)}
 .deep .offer .price{color:var(--purple)}
 .deep .offer .nothanks{color:var(--muted)}
+.topbar{background:var(--deep);text-align:center;padding:14px 0}
+.topbar img{height:72px}
