@@ -93,7 +93,22 @@
   © 2026 Joy in Her Journey, LLC. All rights reserved.
 </footer>
 <script>
-try{document.getElementById('reg').addEventListener('submit',function(){try{localStorage.setItem('jihj_name',document.getElementById('name').value.trim())}catch(e){}})}catch(e){}
+try{(function(){
+ var f=document.getElementById('reg'); if(!f) return;
+ var NEXT='youre-in.html';
+ f.addEventListener('submit',function(ev){
+  try{localStorage.setItem('jihj_name',document.getElementById('name').value.trim())}catch(e){}
+  if(!window.fetch||!window.FormData) return; // older browsers: normal submit
+  ev.preventDefault();
+  var b=f.querySelector('button[type=submit]'); if(b){b.disabled=true;b.textContent='Saving your seat...';}
+  var done=false; function go(){ if(done) return; done=true; window.location.href=NEXT; }
+  setTimeout(go,4000); // never leave anyone stuck: send them to the Zoom page
+  try{
+   fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+    .then(go,go);
+  }catch(e){go();}
+ });
+})()}catch(e){}
 </script>
 <script>
 (function(){try{
