@@ -25,13 +25,14 @@
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_autoresponse" value="You're in! Thank you for saving your seat for From Overlooked to Sought After with Dr. Minda Reed. We meet Thursday at 7:00 PM ET (90 minutes). We're taking a holiday break on December 24 and 31, so if you registered after December 17, your session is Thursday, January 7. Join on Zoom here: https://us06web.zoom.us/j/84736197763?pwd=gKpbHn0xiPowHmAP4B8ZjRSRfq1scV.1 This masterclass is live only, and the replay will not be shared, so put it on your calendar now and come ready with a notebook. Know a woman who needs this? Send her here: https://drminda.github.io/joyinherjourneyglobal.github.io/webinar/ See you Thursday! Dr. Minda, Joy in Her Journey">
-        <input type="text" name="_honey" style="display:none">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="name">First name</label>
         <input type="text" id="name" name="name" required autocomplete="given-name">
         <label for="email">Email</label>
         <input type="email" id="email" name="email" required autocomplete="email">
         <label for="phone">Mobile number (for your text reminder)</label>
         <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555">
+        <p id="formerr" role="alert" style="display:none;color:#B3261E;font-size:14px;margin:8px 0 0"></p>
         <label class="consent"><input type="checkbox" name="sms_consent" value="Yes, I agree to receive texts"> <span>Yes, text me reminders and updates from Joy in Her Journey about the masterclass and coaching. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to register. <a href="privacy.html" target="_blank">Privacy policy</a></span></label>
         <button class="btn" type="submit">Save My Free Seat</button>
         <p class="fine">You’ll get the Zoom link right away by email. Check the box above to get a text reminder before we go live. Live only: the replay will not be shared. No spam, ever.</p>
@@ -100,6 +101,14 @@ try{(function(){
  var f=document.getElementById('reg'); if(!f) return;
  var NEXT='youre-in.html';
  f.addEventListener('submit',function(ev){
+  var err=document.getElementById('formerr');
+  function bad(msg){ev.preventDefault(); if(err){err.textContent=msg;err.style.display='block';}}
+  var nm=document.getElementById('name').value.trim();
+  var digits=document.getElementById('phone').value.replace(/\D/g,'');
+  if(digits.length===11 && digits.charAt(0)==='1') digits=digits.slice(1);
+  if(!/^[A-Za-z\u00C0-\u024F][A-Za-z\u00C0-\u024F .'\-]{1,39}$/.test(nm)){ bad('Please enter your first name.'); return; }
+  if(!/^[2-9]\d{9}$/.test(digits)){ bad('Please enter a 10-digit US mobile number, like (555) 555-5555.'); return; }
+  if(err) err.style.display='none';
   try{localStorage.setItem('jihj_name',document.getElementById('name').value.trim())}catch(e){}
   if(!window.fetch||!window.FormData) return; // older browsers: normal submit
   ev.preventDefault();
