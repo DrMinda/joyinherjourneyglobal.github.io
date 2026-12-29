@@ -32,6 +32,7 @@
         <input type="email" id="email" name="email" required autocomplete="email">
         <label for="phone">Mobile number (for your text reminder)</label>
         <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555">
+        <p class="fine" style="margin:6px 0 0">Outside the US? Email <a href="mailto:info@joyinherjourneyglobal.com">info@joyinherjourneyglobal.com</a> and we will get you in.</p>
         <p id="formerr" role="alert" style="display:none;color:#B3261E;font-size:14px;margin:8px 0 0"></p>
         <label class="consent"><input type="checkbox" name="sms_consent" value="Yes, I agree to receive texts"> <span>Yes, text me reminders and updates from Joy in Her Journey about the masterclass and coaching. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to register. <a href="privacy.html" target="_blank">Privacy policy</a></span></label>
         <button class="btn" type="submit">Save My Free Seat</button>
@@ -107,7 +108,7 @@ try{(function(){
   var digits=document.getElementById('phone').value.replace(/\D/g,'');
   if(digits.length===11 && digits.charAt(0)==='1') digits=digits.slice(1);
   if(!/^[A-Za-z\u00C0-\u024F][A-Za-z\u00C0-\u024F .'\-]{1,39}$/.test(nm)){ bad('Please enter your first name.'); return; }
-  if(!/^[2-9]\d{9}$/.test(digits)){ bad('Please enter a 10-digit US mobile number, like (555) 555-5555.'); return; }
+  if(!/^[2-9]\d{9}$/.test(digits)){ bad('Please enter a 10-digit US mobile number, like (555) 555-5555. Outside the US? Email info@joyinherjourneyglobal.com and we will get you in.'); return; }
   if(err) err.style.display='none';
   try{localStorage.setItem('jihj_name',document.getElementById('name').value.trim())}catch(e){}
   if(!window.fetch||!window.FormData) return; // older browsers: normal submit
